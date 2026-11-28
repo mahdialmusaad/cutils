@@ -2190,7 +2190,7 @@ typedef struct cu_res_cpu
 	u64 max_freq_hz; /* The maximum frequency, measured in Hertz. */
 
 	/* Processor counts. */
-	u32 phyiscal_cores; /* The number of physical cores. */
+	u32 physical_cores; /* The number of physical cores. */
 	u32 logical_cores; /* The number of logical cores (aka threads). This could be higher than the physical core count, such as from hyperthreading. */
 
 	/* Cache information for each level/type.

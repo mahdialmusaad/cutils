@@ -76,7 +76,7 @@ int main(int argc, char **argv)
 				cpuinfo.l1d.size, cpuinfo.l1d.assoc, cpuinfo.l1d.line,
 				cpuinfo.l2.size, cpuinfo.l2.assoc, cpuinfo.l2.line,
 				cpuinfo.l3.size, cpuinfo.l3.assoc, cpuinfo.l3.line,
-				cpuinfo.phyiscal_cores, cpuinfo.logical_cores
+				cpuinfo.physical_cores, cpuinfo.logical_cores
 			);
 		}
 		if (active[5]) {

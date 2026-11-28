@@ -1257,7 +1257,7 @@ CU_ATTRIB_NOTHROW CU_ATTRIB_NONNULL((1)) static void cu_res_cpuinfo_corecache(cu
 	cu_res_cpuinfo_sysctl("hw.cachelinesize", &res, sizeof res);
 	info->l1i.line = info->l1d.line = info->l2.line = info->l3.line = (u32)res;
 	cu_res_cpuinfo_sysctl("hw.physicalcpu", &res, sizeof res);
-	info->phyiscal_cores = (u32)res;
+	info->physical_cores = (u32)res;
 	cu_res_cpuinfo_sysctl("hw.logicalcpu", &res, sizeof res);
 	info->logical_cores = (u32)res;
 	cu_res_cpuinfo_sysctl("hw.l1dcachesize", &res, sizeof res);
@@ -1290,15 +1290,15 @@ CU_ATTRIB_NOTHROW CU_ATTRIB_NONNULL((1)) static void cu_res_cpuinfo_corecache(cu
 	cu_res_cpuinfo_syscache(&info->l4, _SC_LEVEL4_CACHE_SIZE, 3 + duall1);
 
 	if (smt != -1 && onln != -1) {
-		info->phyiscal_cores = (u32)(onln / (smt ? 2 : 1));
+		info->physical_cores = (u32)(onln / (smt ? 2 : 1));
 		info->logical_cores = (u32)onln;
 	} else if (cpuf) {
-		cu_res_cpuinfo_fsearch(cpuf, "cpu cores : %u", &info->phyiscal_cores, NULL, 0);
+		cu_res_cpuinfo_fsearch(cpuf, "cpu cores : %u", &info->physical_cores, NULL, 0);
 		cu_res_cpuinfo_fsearch(cpuf, "siblings : %u", &info->logical_cores, NULL, 0);
 
-		if (!info->phyiscal_cores && !info->logical_cores) {
+		if (!info->physical_cores && !info->logical_cores) {
 			cu_res_cpuinfo_fsearch(cpuf, "processor : %u", &info->logical_cores, NULL, 1);
-			info->phyiscal_cores = ++info->logical_cores / (smt == 1 ? 2 : 1);
+			info->physical_cores = ++info->logical_cores / (smt == 1 ? 2 : 1);
 		}
 	}
 #elif CU_OS_WINDOWS
@@ -1315,7 +1315,7 @@ CU_ATTRIB_NOTHROW CU_ATTRIB_NONNULL((1)) static void cu_res_cpuinfo_corecache(cu
 		struct cu_res_cpu_cache* target;
 		switch ((int)ptr->Relationship) {
 		case RelationProcessorCore:
-			++info->phyiscal_cores;
+			++info->physical_cores;
 			info->logical_cores += cu_res_winpopcnt(ptr->ProcessorMask);
 			break;
 		case RelationCache:
